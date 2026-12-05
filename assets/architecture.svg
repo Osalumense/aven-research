@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-labelledby="title desc">
+<title id="title">Aven architecture and implementation boundaries</title>
+<desc id="desc">Proposed owner wallet and agent client submit signed requests to a proposed Cosmos SDK application and CometBFT network. The implemented local keeper validates requests. Valid requests update SDK IAVL state; invalid requests leave state unchanged. Today a local harness calls the keeper without a running network.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5 1 9" fill="none" stroke="#b6c8ba" stroke-width="1.5"/></marker></defs>
+<rect width="600" height="900" rx="12" fill="#101817"/>
+<g fill="none" stroke="#b6c8ba" stroke-width="1.5" marker-end="url(#arrow)"><path d="M150 140V195H300V230"/><path d="M450 140V195H300"/><path d="M300 350V430"/><path d="M300 570V620H150V685"/><path d="M300 620H450V685"/></g>
+<g fill="#1c2922" stroke="#7c9385" stroke-width="1.5" stroke-dasharray="6 5"><rect x="20" y="25" width="260" height="115" rx="8"/><rect x="320" y="25" width="260" height="115" rx="8"/><rect x="20" y="230" width="560" height="120" rx="8"/></g>
+<g fill="#1c2922" stroke="#c7f87a" stroke-width="1.5"><rect x="20" y="430" width="560" height="140" rx="8"/><rect x="20" y="685" width="260" height="115" rx="8"/><rect x="320" y="685" width="260" height="115" rx="8"/></g>
+<g fill="#eff5ee" font-family="system-ui,sans-serif" font-size="24" text-anchor="middle">
+<text x="150" y="63">Owner wallet</text><text x="150" y="96">Owner signer</text><text x="450" y="63">Agent client</text><text x="450" y="96">Agent signer</text>
+<text x="300" y="272">Cosmos SDK application</text><text x="300" y="307">+ CometBFT network</text>
+<text x="300" y="470">Aven keeper</text><text x="300" y="506">Signatures · permissions</text><text x="300" y="542">Replay · expiry · balance</text>
+<text x="150" y="724">SDK / IAVL state</text><text x="150" y="761">Atomic update</text><text x="450" y="724">Reject request</text><text x="450" y="761">No state change</text>
+<text x="150" y="661">Valid</text><text x="450" y="661">Invalid</text>
+</g>
+<g fill="#b6c8ba" font-family="system-ui,sans-serif" font-size="22" text-anchor="middle"><text x="300" y="179">Signed transactions</text><text x="300" y="395">Ordered execution</text><text x="300" y="847">Dashed: proposed integration</text><text x="300" y="879">Solid: implemented locally</text></g>
+</svg>

@@ -6,6 +6,7 @@ Preliminary research proposal: no live network, token offering, or audited imple
 
 - [Website](https://osalumense.github.io/aven-research/)
 - [White paper](docs/whitepaper.md)
+- [Interactive app concept](https://osalumense.github.io/aven-research/app-blueprint.html)
 - [Why Aven / launch copy](docs/announcement.md)
 
 ## Local preview
@@ -18,7 +19,7 @@ Open an issue with the assumption being challenged, relevant prior work, and a s
 
 ## Publication
 
-GitHub Actions deploys the static site to GitHub Pages on pushes to main. White paper content is available as Markdown and accessible HTML. Keep both versions consistent.
+GitHub Actions deploys the static site to GitHub Pages on pushes to main. White paper content is available as Markdown and accessible HTML. Edit `docs/whitepaper.md` and run `python3 scripts/render-whitepaper.py` to regenerate the HTML edition. Deployment also runs the renderer. The architecture figure and companion app concept are included in publication.
 
 ## Reuse
 
