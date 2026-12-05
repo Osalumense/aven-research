@@ -113,7 +113,7 @@ def main():
     source = (ROOT / 'docs/whitepaper.md').read_text()
     version = re.search(r'Version ([\d.]+)', source)[1]
     head = f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101817"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><title>Aven — Technical research white paper v{version}</title><meta name="description" content="Aven technical protocol draft: state transitions, signatures, delegation exposure, consensus assumptions, economics, and reproducible evaluation."></head><body><main class="paper"><a href="./">Aven home</a><p><a href="docs/whitepaper.md" download>Download Markdown</a> · <a href="app-blueprint.html">Explore app concept</a></p>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101817"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><title>Aven — Technical research white paper v{version}</title><meta name="description" content="Aven digital-currency research draft: trustworthy ownership, security migration, monetary rules, settlement, and optional delegated payments."></head><body><main class="paper"><a href="./">Aven home</a><p><a href="docs/whitepaper.md" download>Download Markdown</a> · <a href="app-blueprint.html">Explore app concept</a></p>
 '''
     (ROOT / 'whitepaper.html').write_text(head + render(source) + '\n</main></body></html>\n')
     print(f'Rendered whitepaper.html, version {version}')

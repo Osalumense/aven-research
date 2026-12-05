@@ -5,7 +5,7 @@ Digital cash with evolving security and controlled agent payments.
 Preliminary research proposal: no live network, token offering, or audited implementation. Name and ticker are provisional.
 
 - [Website](https://osalumense.github.io/aven-research/)
-- [Technical white paper v0.3](docs/whitepaper.md)
+- [Technical white paper v0.4](docs/whitepaper.md)
 - [Archived concept paper v0.2](docs/archive/whitepaper-v0.2.md)
 - [Interactive app concept](https://osalumense.github.io/aven-research/app-blueprint.html)
 - [Why Aven / launch copy](docs/announcement.md)
