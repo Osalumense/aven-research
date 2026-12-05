@@ -1,10 +1,10 @@
 # Aven
 
-## Digital cash with evolving authorization and bounded agent payments
+## Digital money with durable ownership and adaptable security
 
-Technical research white paper · Version 0.3 · 5 December 2026
+Technical research white paper · Version 0.4 · Research draft · 5 December 2026
 
-**Status:** experimental application protocol with a local Cosmos SDK implementation. No production network, token offering, independent security audit, or measured network-performance claim. Aven and AVEN are provisional names.
+**Status:** experimental digital-currency proposal with a local Cosmos SDK authorization prototype. No production network, token offering, independent security audit, or measured network-performance claim. Aven and AVEN are provisional names.
 
 ## Abstract
 
@@ -20,23 +20,51 @@ This paper specifies the experimental authorization protocol, examines its assum
 
 ### 1.1 The problem
 
-Ownership is an enduring relationship represented by credentials that can be lost, stolen, or rendered unsafe. Binding account identity permanently to one signing key makes replacing that key an application-wide migration problem. A persistent account identifier allows the ownership record to change while balances and counterparties continue to refer to the same account. That convenience is useful only if the rules for changing authority are precise and resistant to abuse.
+A digital currency needs holders to trust that recorded balances belong to the people entitled to spend them, payments settle according to known rules, and the monetary system cannot quietly change its obligations. Those expectations may need to endure for decades. The software, credentials, algorithms, and institutions protecting them may change repeatedly over the same period.
 
-Automated payments create a second boundary. A model may misunderstand a task, consume malicious content, or be controlled through a compromised tool. Transaction signatures do not distinguish a useful purchase from a costly mistake. A payment system can nevertheless limit which destinations an agent may pay, how much it may spend, how long its permission lasts, and whether it can administer the account. Such restrictions bound financial authority even when the agent's judgement is unreliable.
+Aven's original problem is therefore monetary as well as technical: how can a digital currency preserve trustworthy ownership while the technology protecting that ownership evolves? A secure transaction today is insufficient if replacing tomorrow's weakened algorithm requires holders to surrender control, accept an undisclosed monetary change, or depend on an administrator's discretionary reassignment of balances.
 
-Aven treats these as linked protocol questions. Updating an owner credential must address the authority of existing agents; delegating payments must not create an alternate ownership route. The design is independent of claims about a particular market decline or a predicted date for a cryptographic breakthrough.
+AI-assisted cryptanalysis, attacks on implementations and signing environments, and a sufficiently capable quantum computer represent different threat paths. Aven considers how such developments could change the cost or feasibility of attacks; it does not assume that every form of cryptography is vulnerable in the same way, that a practical break of a major cryptocurrency has been demonstrated, or that a date for such a break is known. Its rationale must remain valid without depending on a particular market panic.
+
+The central challenge has three parts. First, ownership protection must be replaceable while account identity and recorded quantities remain coherent. Second, the surrounding network and client infrastructure must migrate without leaving weaker authority paths behind. Third, the authority to coordinate a security change must be constrained so that adaptation does not become an avenue for confiscation, concealed issuance, or arbitrary changes to holders' access.
+
+Persistent accounts and owner-authorized credential changes address part of this challenge. They do not by themselves establish secure consensus, credible monetary policy, purchasing power, or adoption. The currency proposal must connect these mechanisms to enforceable rules and evidence across the system.
+
+Automated payments are a secondary use case within that currency. An owner may choose to let an assistant transact under bounded authority; an ordinary holder must also be able to hold, transfer, and migrate credentials without using an AI agent. Delegation is useful when it preserves that ownership boundary, rather than defining Aven's reason for existence.
 
 ### 1.2 Contribution and non-goals
 
-The proposed contribution is a specified integration of persistent account identity, algorithm-labelled credentials, deterministic spending capabilities, and owner-authorized migration. Novelty is not established by combining these terms. Existing smart accounts and capability systems provide related mechanisms, and a meaningful prior-art comparison is part of the research programme.
+Aven proposes security adaptation as a foundational requirement for digital money. The research contribution being investigated is an explicit relationship between continuing ownership, replaceable authorization, verifiable settlement, and constrained upgrade authority. The question is whether these can form a credible currency design with a practical migration path under changing cryptographic assumptions.
 
-The initial system is a native-unit payment ledger. It does not attempt to validate the truth of AI output, guarantee merchant delivery, provide a stable exchange rate, conceal transaction histories, or execute arbitrary smart contracts. It does not invent a signature scheme, replace consensus with AI judgement, or promise recovery after every possible key compromise. General-purpose execution, bridges, privacy extensions, and reserve-backed assets are outside the implemented profile.
+The local implementation investigates a narrower part of that proposal: stable account identifiers, algorithm-labelled owner credentials, owner-authorized rotation with new-key proof, and deterministic payment rules. Optional delegated permissions provide an additional authority path against which migration and revocation can be tested. Their implementation is supporting evidence, not proof that the wider monetary design is complete.
+
+Novelty is not established by naming this combination. Existing cryptocurrencies can upgrade, and smart accounts already provide related mechanisms. Aven must show a material improvement in migration safety, operational feasibility, ownership guarantees, or system-wide coordination relative to credible alternatives. A different token name or an isolated post-quantum signature library is insufficient.
+
+The implemented profile is a native-unit payment ledger. Purchasing-power stability, reserve backing, merchant delivery, concealed transaction histories, and arbitrary smart-contract execution are outside that profile. Aven does not invent a signature scheme, replace consensus with AI judgement, or promise recovery after every possible compromise. General-purpose execution, bridges, privacy extensions, and reserve-backed assets require separate specifications. These limits bound the present experiment while the broader currency requirements remain subjects of the paper.
 
 ### 1.3 Reading the specification
+
+The founding objective, proposed currency architecture, and implemented authorization experiment are different levels of the project. Sections describing source behaviour specify the experiment; they do not reduce the currency's purpose to whichever feature was easiest to prototype.
 
 **Implemented** describes behaviour present in the pinned local prototype. **Proposed** describes an engineering direction that has not been integrated into a running network. **Open** identifies a decision or claim that requires further research. These labels prevent an application-level demonstration from being mistaken for a launch-ready blockchain.
 
 Where this paper states that the experimental profile MUST accept or reject an operation, the statement is a conformance requirement for that profile. It is not a claim that a production standard has been completed. The code remains the evidence for implementation behaviour; discrepancies must be reported and resolved before a network specification is frozen.
+
+### 1.4 Currency requirements and success criteria
+
+The primary success criterion is continuity of legitimate ownership through a justified change of security technology. A transition should preserve the entitlement represented by an account and make any effect on spending access explicit. Continuity of a recorded quantity does not promise continuity of market price or purchasing power.
+
+| Currency requirement | Evidence required before a deployment claim |
+| --- | --- |
+| Ownership continuity | Authorized migration preserves account identity and recorded balances except for explicitly authorized fees or specified monetary operations. |
+| Effective adaptation | Accounts, validators, client proofs, software distribution, and any recovery path complete a tested migration without an overlooked weaker route. |
+| Predictable monetary rules | Public issuance, allocation, fee, and reward rules; no hidden supply changes inside a security upgrade. |
+| Constrained upgrade authority | Disclosed activation powers and holder effects, independently reproducible transitions, and explicit treatment of dormant accounts. |
+| Usable settlement | Ordinary holders can transfer and verify committed outcomes without delegating to an agent. |
+| Sustainable operation | Evidence that participation and fees can support security under low demand and adverse conditions. |
+| Voluntary acceptance | Practical reasons for recipients to accept Aven, beyond expectations of resale or the project's own token promotion. |
+
+Aven cannot claim to replace an established currency solely by satisfying a signature benchmark. The research must connect technical resilience with these monetary, operational, and adoption requirements. Where evidence is missing, the corresponding claim remains open.
 
 ## 2. Relationship to existing work
 
@@ -56,35 +84,51 @@ Solana's founding paper explains a verifiable ordering mechanism and analyzes ar
 
 ### 2.4 What would distinguish Aven
 
-The research question is whether coordinated account migration and explicitly bounded agent authority are materially easier to specify, enforce, and operate as native application rules. Evidence would include independently reproducible transitions, quantified delegation exposure, affordable cryptographic migration, and simpler recovery from operational errors. A custom token name or the presence of a post-quantum library is not evidence of such a contribution.
+The intended distinction is the quality of Aven's ownership-preserving adaptation process across the currency, including the constraints on who may change its rules. The research must compare an explicit migration lifecycle, dormant-account policy, client verification path, and monetary-change boundary against existing upgradeable systems. Optional agent permissions are one test of residual authority, not the defining comparison.
+
+Evidence would include owner-only transfers and migration, independently reproducible state transitions, affordable upgrades under realistic workloads, and a demonstration that the new network and its authority structure do not introduce larger risks than they solve. Delegation exposure should also be quantified wherever that feature is enabled. If equivalent guarantees are available on an existing network with lower total risk and cost, that is a substantive result for the currency proposal.
 
 ## 3. System model and trust boundaries
 
 ### 3.1 Participants
 
-The owner controls the credential authorized to administer an account. An agent controls a separate credential whose authority is limited by an owner-created policy. A recipient account receives transfers. A wallet helps an owner inspect and authorize operations. An agent client translates an assistant's request into a signed payment. In the proposed network, validators order operations and execute the same state machine; non-validating nodes may relay or query that state.
+The primary participants are holders, recipients, and the operators and clients that establish and verify settlement. A holder controls an owner credential for administering an account and directly authorizing payments. A wallet helps the holder inspect balances, verify network and monetary context, and authorize transfers or credential changes. In the proposed network, validators order operations and execute the same state machine; non-validating nodes may relay or query that state.
 
-A signature authenticates a credential's approval of bytes. It does not prove that the human understood those bytes or that an AI-generated purchase is sensible. Wallet review and secure signing environments are therefore part of the practical security boundary even though their interfaces are not consensus rules.
+An optional agent controls a separate credential whose authority is limited by an owner-created policy. Its client translates an assistant's request into a signed payment. The core ownership and settlement model does not require the holder to appoint an agent.
+
+A signature authenticates a credential's approval of bytes. It does not prove that the human understood those bytes or that a purchase is sensible. Wallet review and secure signing environments are therefore part of the practical security boundary even though their interfaces are not consensus rules. Software maintainers and upgrade participants affect the rules holders are asked to adopt; their authority and its limits must also be visible.
 
 ### 3.2 Architecture and current boundary
 
-![Aven architecture: proposed owner and agent clients submit signed requests to a proposed Cosmos SDK application and CometBFT network. The implemented local keeper validates authorization and either updates SDK/IAVL state or rejects without changing keeper state.](../assets/architecture.svg)
+![Aven architecture: proposed owner and optional agent clients submit signed requests to a proposed Cosmos SDK application and CometBFT network. The implemented local keeper validates authorization and either updates SDK/IAVL state or rejects without changing keeper state.](../assets/architecture.svg)
 
 **Implemented:** a local harness supplies a chain identifier, block time, account genesis, and signed operations directly to the keeper. The keeper uses SDK cached state and IAVL storage. There is no BaseApp transaction-routing module, public RPC, persistent node process, or running validator set.
 
-**Proposed:** clients submit transactions through a standard SDK application; CometBFT establishes order; the application checks authorization at execution; committed state is exposed through queries and verifiable receipts. An indexer may improve search, but its results must not become an alternative source of ownership authority.
+**Proposed:** owners can hold funds, submit direct payments, and replace credentials without creating any delegation. Owner clients and optional agent clients submit transactions through a standard SDK application; CometBFT establishes order; the application checks authorization at execution; committed state is exposed through queries and verifiable receipts. An indexer may improve search, but its results must not become an alternative source of ownership authority.
 
 ### 3.3 Adversary and assumptions
 
-The adversary may control an agent, submit arbitrary transactions, observe public data, reorder requests when acting as a proposer, and attempt replay or resource exhaustion. It may compromise some signing devices, guardians, or validators. Separate scenarios consider a practical break of a signing algorithm and failure of the consensus fault threshold.
+The primary threat scenarios are forged ownership authorization, compromise of signing environments, failure or capture of settlement authority, and misuse of migration or monetary-rule changes. The adversary may submit arbitrary transactions, observe public data, reorder requests when acting as a proposer, and attempt replay or resource exhaustion. It may compromise some owner devices or validators and may attempt to persuade operators to adopt a harmful upgrade. Separate scenarios consider a practical break of a signing algorithm and failure of the consensus fault threshold.
 
-Local authorization arguments assume correctly implemented signature verification, uncompromised credentials relevant to the argument, deterministic execution, and valid contextual inputs. Network settlement additionally requires authenticated consensus, appropriate validator distribution, availability, and client verification. The local harness does not establish those network assumptions.
+Where owners enable delegation, the adversary may also control an agent or its tools and try to exceed its authority. Where recovery is introduced, guardian compromise and collusion become additional threat paths. Those optional paths must be included in the applicable security profile rather than treated as independent product details.
+
+Local authorization arguments assume correctly implemented signature verification, uncompromised credentials relevant to the argument, deterministic execution, and valid contextual inputs. Network settlement additionally requires authenticated consensus, appropriate validator distribution, availability, and client verification. Monetary predictability depends on defined issuance and change authority. The local harness establishes neither network nor monetary-governance assumptions.
 
 Block time is supplied by the execution context, not a local clock consulted inside the keeper. The proposed network must specify acceptable timestamps, monotonic progression, and clock-manipulation limits. A validator-controlled time jump can affect allowance resets and expiry even when payment signatures remain valid.
 
 ### 3.4 Objectives
 
-The design targets integrity of balances, explicit ownership changes, confinement of delegated authority, bounded spending within policy windows, rejection of stale requests, and deterministic state updates. Availability, censorship resistance, price stability, and device security require additional mechanisms. This paper does not infer one objective from another: an unforgeable signature alone does not ensure inclusion or merchant performance.
+The principal objective is trustworthy ownership and settlement across changes in security technology. Application-level requirements include balance integrity, owner-authorized credential changes, rejection of stale requests, and deterministic state transitions. Optional delegation adds confinement and bounded spending requirements; it must not weaken the owner's continuing authority.
+
+| Layer | Required assurance | What the prototype establishes |
+| --- | --- | --- |
+| Ownership authorization | Only an authorized route can spend or replace credentials under its stated assumptions. | Local signature and state-transition checks. |
+| Settlement | Participants agree on a verifiable committed history. | No running consensus network or client proof path. |
+| Security transition | Every relevant trust path migrates under explicit rules. | Local owner rotation and revocation of existing policies only. |
+| Monetary integrity | Supply and allocation changes follow disclosed rules. | Genesis-only test units and a local conservation invariant. |
+| Governance | Upgrade authority and its effects on holders are constrained and inspectable. | No implemented governance or activation process. |
+
+Availability, censorship resistance, purchasing power, adoption, and device security require evidence beyond local authorization checks. An unforgeable signature alone does not ensure inclusion, a valuable asset, or merchant performance.
 
 ## 4. State model and notation
 
@@ -101,6 +145,8 @@ Apply(S, C, tx) -> (S', accepted) or (S, rejected)
 All monetary quantities are non-negative uint64 integers in uaven. The prototype uses an additional bound M = 10^15 on initial total supply and individual monetary inputs. This is an experimental arithmetic limit, not a proposed AVEN supply schedule or a statement about decimal precision.
 
 ### 4.2 Account record
+
+This record represents an ordinary holder independently of the optional policy map. Direct ownership and credential replacement do not require any agent registration.
 
 | Field | Meaning and experimental rule |
 | --- | --- |
@@ -119,6 +165,8 @@ Genesis identifiers match the regular expression below. The entire identifier is
 There is no ordinary account-creation operation in this profile. A public network would need to define identifier allocation, collision handling, creation fees, anti-squatting measures, and any privacy consequences before opening registration.
 
 ### 4.3 Policy record
+
+Policies extend an existing owner-controlled account with optional spending authority. An empty set of policies is a valid and important operating case.
 
 | Field | Meaning |
 | --- | --- |
@@ -273,6 +321,8 @@ Revocation has no retrospective effect. If a valid agent payment executes first,
 
 ### 6.7 Owner credential rotation
 
+This operation is the implemented experiment most directly connected to Aven's founding goal: replacing ownership protection while preserving the account relationship and recorded funds. It covers account authorization only; the wider network transition is specified as a separate research requirement in Section 8.
+
 Rotation requires both the current owner's valid signature and a valid replacement-key proof bound to the transaction. The new algorithm must be supported. An ML-DSA-65 owner cannot rotate back to Ed25519 in this profile; Ed25519-to-Ed25519, Ed25519-to-ML-DSA-65, and ML-DSA-65-to-ML-DSA-65 changes are supported.
 
 Acceptance installs the new credential, increments version and sequence, charges the authorized fee, and marks every policy for that account revoked. The identifier and recipient relationships do not change. Previously signed transactions fail version checks; a freshly signed transaction using the old owner key fails signature verification.
@@ -281,7 +331,20 @@ A version increase alone would not deactivate an old agent. Because versions are
 
 ## 7. Worked execution traces
 
-### 7.1 End-to-end migration and payment
+### 7.1 Owner-only payment and migration
+
+An ordinary holder must benefit from security adaptation without using an assistant. Consider an independent scenario beginning with Alice at balance 1,000, version 1, sequence 0, and no policies. She rotates from Ed25519 to ML-DSA-65 with a zero administrative fee, then pays a recipient 25 uaven with fee 1 using the new credential.
+
+| Step | Outcome | Alice | Recipient | Fees | Version | Sequence |
+| --- | --- | --- | --- | --- | --- | --- |
+| Genesis, no agent policies | Initialized | 1000 | 0 | 0 | 1 | 0 |
+| Owner authorizes migration and proves new key | Accepted | 1000 | 0 | 0 | 2 | 1 |
+| Old owner key attempts a fresh direct transfer | Rejected: signature | 1000 | 0 | 0 | 2 | 1 |
+| New owner pays 25, fee 1 | Accepted | 974 | 25 | 1 | 2 | 2 |
+
+This is a worked application of the specified rules, distinct from the existing executable demo below. It illustrates the desired account-level continuity: the identifier remains the same, migration does not itself create or remove units apart from an authorized fee, and direct payments continue under the replacement credential. It does not establish a network-wide migration or preservation of market value.
+
+### 7.2 Optional agent payment and migration
 
 The executable demo begins with Alice holding 1,000 uaven, a computing provider holding zero, and an empty fee pool. Alice initially uses Ed25519; the agent and replacement owner use ML-DSA-65. The policy permits only the provider, with B = 100, P = 60 seconds, L = 30, Q = 5, and expiry 600 seconds after creation. Administrative fees in this trace are zero.
 
@@ -298,13 +361,13 @@ The executable demo begins with Alice holding 1,000 uaven, a computing provider 
 
 The sum of account balances and collected fees remains 1,000. The per-window policy expenditure after the first payment is 21, not 20, because fees are included. The final direct owner payment does not use a delegation budget. The demo commits this state to IAVL; a commit hash varies across runs because fresh random credentials are generated.
 
-### 7.2 Exhaustion and period reset
+### 7.3 Exhaustion and period reset
 
 A separate test uses B = 60, L = 30, Q = 3, and P = 60. Two payments of 29 with fee 1 consume 30 each. A subsequent one-unit payment is rejected even with zero fee. Once the supplied block time advances by 60 seconds, a payment of 20 with fee 1 succeeds and the new-window counters become spent = 21 and fees_spent = 1.
 
 Unused capacity does not accumulate. A policy with little activity in one window has the same next-window ceiling as a policy that exhausted its budget. Window resets are evaluated when a payment executes; they do not require a separate periodic transaction.
 
-### 7.3 Concurrent payment and revocation
+### 7.4 Concurrent payment and revocation
 
 Suppose an agent payment and an owner revocation both use sequence 8. If the payment executes first, it increments the account to 9 and the signed revocation becomes stale. The owner must refresh and sign another revocation. If revocation executes first, the policy becomes inactive and the agent request is invalid.
 
@@ -314,7 +377,7 @@ This mechanism prevents both operations from spending the same sequence but does
 
 ### 8.1 Algorithm roles
 
-The prototype supports Ed25519 for a legacy migration scenario and ML-DSA-65 for post-quantum application-signature experiments. The latter uses CIRCL v1.6.1. Public credentials include an algorithm label, and verification checks the expected key length before invoking the implementation. Unsupported labels are rejected.
+The account-level experiment tests whether an owner can replace a legacy credential without moving balances to a newly named account. The prototype supports Ed25519 for that migration scenario and ML-DSA-65 for post-quantum application-signature experiments. The latter uses CIRCL v1.6.1. Public credentials include an algorithm label, and verification checks the expected key length before invoking the implementation. Unsupported labels are rejected.
 
 NIST specifies ML-DSA in FIPS 204 and the hash-based SLH-DSA in FIPS 205. These are digital-signature standards. They do not provide merchant delivery, account recovery, consensus distribution, or a currency's economic backing. ML-KEM performs a different role in establishing shared secrets and is not the transaction-signature mechanism described here. [NIST post-quantum standards](https://csrc.nist.gov/projects/post-quantum-cryptography)
 
@@ -335,7 +398,24 @@ The proposed lifecycle is supported, deprecated for new credentials, migration-o
 
 The production algorithm registry must define allowed parameter sets, permitted transition edges, and the authority that changes them. A numeric security score attached to an algorithm would be insufficient: two schemes may fail under different assumptions and implementation conditions. If multiple schemes are combined, all-of versus any-of authorization must be explicit. A fallback that accepts either signature may preserve the weakest route.
 
-### 8.4 What migration cannot guarantee
+### 8.4 Currency-wide migration lifecycle
+
+Owner rotation is one transition within a larger change to the currency's security. A candidate network lifecycle separates preparation, deployment, holder migration, restriction of weakened routes, and post-transition verification. It requires a record of what is being changed, how it affects holders, and who can activate it.
+
+| Phase | Intended action | Holder and verification requirement |
+| --- | --- | --- |
+| Assess | Identify affected schemes and every use of them. | Publish scope, uncertainty, and affected ownership, consensus, recovery, and client paths. |
+| Prepare | Specify replacement rules and compatible clients. | Provide verifiable code, vectors, costs, and advance notice before a transition is required. |
+| Enable | Allow reviewed replacement credentials and network support. | Holders can identify the applicable version and verify what they authorize. |
+| Migrate | Update accounts and all other affected trust paths. | Reconcile account identities, balances, supply, and independently reproduced commitments. |
+| Restrict | Apply an explicitly adopted retirement policy. | Disclose effects on non-migrating holders; no implied authority to seize their funds. |
+| Verify | Check the resulting operating system and remove obsolete paths as specified. | Demonstrate continued settlement, access, and compatibility under the adopted policy. |
+
+This lifecycle is proposed, not implemented. In particular, the prototype's account version is not a network-wide algorithm activation mechanism. Each transition needs defined authority, failure handling, and evidence about dormant accounts. No security transition should silently amend issuance or substitute a new owner. Any intended change in monetary rules requires its own disclosed process.
+
+A migration record should identify source and target rule versions, affected state, activation conditions, an aggregate-supply reconciliation, client and validator compatibility, and the treatment of requests spanning the transition. A successful demonstration requires ordinary holders to verify post-transition ownership and settlement, not merely a successful transaction signed with the replacement scheme.
+
+### 8.5 What migration cannot guarantee
 
 If an attacker can already forge the active owner signature, it may authorize its own replacement key and supply a valid proof for that key. The proof establishes possession of the proposed key, not continuity with the legitimate person. Advance migration or a pre-existing independent recovery policy may help; neither permits guaranteed rescue after an arbitrary compromise.
 
@@ -343,11 +423,11 @@ An ML-DSA owner can currently authorize an Ed25519 agent. That delegated route r
 
 Validator votes, light-client proofs, node identity, software updates, device firmware, and recovery signatures also need scrutiny. A successful ML-DSA payment in this harness is evidence only about that application-verification path.
 
-## 9. Delegation exposure and security properties
+## 9. Ownership integrity and security properties
 
 ### 9.1 Conditional local invariants
 
-The following are informal arguments about the specified state machine, not machine-checked proofs or a proof of a deployed network. They assume correct implementation, valid contexts, safe arithmetic, and the credential assumptions identified in each statement.
+Ownership continuity requires both preserved quantities and correctly bounded authority. The following are informal arguments about the specified state machine, not machine-checked proofs or a proof of a deployed network. They assume correct implementation, valid contexts, safe arithmetic, and the credential assumptions identified in each statement.
 
 **Conservation.** Let T be the initial sum of balances. With no issuance or withdrawal from the demonstrative fee pool, every accepted operation preserves:
 
@@ -357,19 +437,19 @@ sum(account.balance for all accounts) + F = T
 
 A transfer subtracts x + f from its sender, adds x to the recipient, and adds f to the pool. Administration subtracts only f and adds it to the pool. A rejected operation publishes no writes. Induction over accepted operations gives the stated equality. This argument would need revision if staking rewards, burns, reserve accounts, or failed-operation fees were introduced.
 
-**Delegated confinement.** If the owner key is uncompromised and no other administrative path is added, possession of an agent key alone cannot create a delegation, revoke a policy, or rotate ownership. A non-empty policy_id is explicitly restricted to transfer. Omitting that identifier selects owner verification instead, which the agent cannot satisfy under the signature assumption.
-
 **Replay exclusion.** Once an operation at sequence q is accepted, the next state expects q + 1. The same signed request cannot be accepted again in that state history. This does not claim exclusion across forks that intentionally share both domain and state.
 
 **Post-rotation exclusion.** Old-version requests fail the version check. Fresh requests signed by the old owner fail against the replacement credential. Fresh old-agent requests fail because all existing policies were revoked. These conclusions assume the new credential is not compromised and the selected scheme remains secure.
 
-### 9.2 Spending bound within one window
+**Delegated confinement.** If the owner key is uncompromised and no other administrative path is added, possession of an agent key alone cannot create a delegation, revoke a policy, or rotate ownership. A non-empty policy_id is explicitly restricted to transfer. Omitting that identifier selects owner verification instead, which the agent cannot satisfy under the signature assumption.
+
+### 9.2 Optional delegation: spending bound within one window
 
 For one active policy, each accepted payment satisfies s + x + f <= B. Starting with s = 0, the total charged principal plus fees in that window cannot exceed B. The total fees also cannot exceed Q. Principal per operation cannot exceed L. These are accounting limits, not guarantees that B is affordable or that spending within B is beneficial.
 
 Multiple policies have independent budgets and share the account balance. The maximum combined authorized exposure is not the largest individual budget. An owner should consider the sum of active allowances and any direct owner transactions. The prototype has no account-wide rolling exposure cap or reservation system.
 
-### 9.3 Boundary bursts and lifetime exposure
+### 9.3 Optional delegation: boundary bursts and lifetime exposure
 
 Fixed windows are not rolling rate limits. An agent can spend nearly B immediately before a boundary and nearly B just after it, subject to balance, expiry, fee, and per-payment constraints. A short observation interval may therefore contain almost 2B of charges without violating either window's ceiling.
 
@@ -377,7 +457,7 @@ For a horizon [t0, t1) during which one policy is active, let W be the number of
 
 A future rolling-window, token-bucket, escrowed allowance, or lifetime-budget design could reduce specific exposures but would require different state and rules. The current policy has no lifetime cap beyond expiry, funds, and its per-window constraints.
 
-### 9.4 Revocation latency and race exposure
+### 9.4 Optional delegation: revocation latency and race exposure
 
 The relevant revocation point is ordered execution, not UI intent. Before that point, the agent can attempt every still-valid payment its policy permits. Validator censorship, network outage, sequence contention, or an owner's unavailable signer can extend that period. A hard wall-clock loss bound cannot be claimed without assumptions about inclusion, clock accuracy, and the time needed to obtain owner authorization.
 
@@ -387,19 +467,23 @@ A wallet should display the remaining allowance, policy expiry, and pending revo
 
 | Threat | Mechanism in scope | Residual risk or missing work |
 | --- | --- | --- |
-| Prompt injection or malicious agent | Recipient, amount, fee, and time restrictions. | Permitted spending can still be wasted or sent to a dishonest approved merchant. |
-| Stolen agent key | Same confinement, expiry, and owner revocation. | No automatic detection; valid requests can race revocation. |
-| Stolen owner key | None sufficient after unrestricted owner compromise. | The attacker can transfer, delegate, or rotate; secure devices and optional recovery need separate design. |
+| Signature algorithm failure | Owner-authorized rotation and proposed system-wide migration. | A sudden break may precede migration; consensus, recovery, or client paths may remain vulnerable. |
+| Stolen owner key | No sufficient protection after unrestricted owner compromise in this profile. | The attacker can transfer, delegate, or rotate; secure devices and any recovery policy need separate design. |
+| Compromised settlement authority | Proposed consensus thresholds and client verification. | No running network establishes these assumptions; a local valid signature does not establish finality. |
+| Harmful upgrade or hidden monetary change | Proposed explicit transition rules, holder-impact disclosure, and supply reconciliation. | Governance, activation constraints, and independent verification are not implemented. |
+| Exclusion of dormant holders during retirement | Explicit migration notice and a required dormant-account policy. | No implemented policy guarantees access after a scheme is retired; non-migration does not establish consent to reassignment. |
 | Old-key replay | Network, version, sequence, and expiry binding. | Fork-domain reuse and client encoding mistakes remain concerns. |
-| Signature algorithm failure | Planned credential migration. | A sudden break may precede successful migration; consensus may use other vulnerable credentials. |
 | Malicious time or ordering | Proposed consensus and timestamp rules. | The harness does not establish those guarantees. |
 | Denial of service | Local bounded numeric fields and recipient count. | No complete gas, transaction-size, policy-history, or verification-work limits. |
-| Guardian collusion | Recovery not implemented. | A future guardian design creates an explicit seizure authority. |
+| Prompt injection or stolen optional agent key | Recipient, amount, fee, and time restrictions plus revocation. | Permitted spending can still be wasted; valid requests can race revocation. |
+| Guardian collusion, if recovery is adopted | Recovery not implemented. | A future guardian design creates an explicit seizure authority. |
 | Malicious indexer or RPC | Proposed independently verifiable receipts. | No proof-serving client path currently exists. |
 
 ## 10. Consensus and network integration
 
 ### 10.1 Proposed foundation
+
+The currency requires an agreed history of ownership and monetary operations, including during security upgrades. The ordering layer must preserve that history while its own credentials and client proofs can evolve. Account-level agility cannot substitute for this settlement requirement.
 
 Aven's proposed research network uses a Cosmos SDK application with CometBFT for ordering and finality. The local harness pins SDK v0.50.14 and associated dependencies for reproducibility. That pin is not a recommendation to deploy an old release or a claim that its dependency tree has passed a current security review. No CometBFT node is started by the prototype.
 
@@ -428,6 +512,8 @@ The proposed economic direction is proof of stake, but the prototype has no vali
 ## 11. Resource limits and performance model
 
 ### 11.1 Work per operation
+
+Security adaptation must be affordable for holders and operators. If replacement signatures or migration operations cannot be processed under realistic resource limits, a nominal upgrade path may fail precisely when the currency needs it. Ordinary direct payments and owner rotation are therefore primary workloads; delegated spending is an additional workload where enabled.
 
 A normal transfer verifies one authorization signature, reads account and possibly policy records, updates a small number of records, and modifies the fee pool. Recipient checks scan at most 32 entries. Rotation verifies current-owner authorization and replacement-key proof, then scans the account's policy history. The latter is currently unbounded by policy count.
 
@@ -473,9 +559,13 @@ Preflight validation may reject obvious invalid requests, but its results are pr
 
 ### 12.1 Why a native asset is being considered
 
-AVEN is proposed for transaction fees and validator stake in an independently operated network. It would have a market-determined price and no promised reserve backing, redemption peg, yield, or appreciation. The native-asset argument is operational: a network needs a method to allocate execution resources and, under proof of stake, establish economic consequences for validator misconduct.
+AVEN is the proposed unit of an experimental digital currency. Its monetary case must explain why people would voluntarily hold it, accept it in payment, and trust its rules across changes in security technology. Fees and validator stake are possible functions within that system; demand for those functions alone does not establish a useful currency or durable purchasing power.
 
-That argument is incomplete until compared with paying for these functions on an existing network. If equivalent account behaviour is inexpensive and reliable elsewhere, launching a separate asset may add cost without adding useful capability. Public demand for a token does not establish demand for its payment functions.
+Ownership confidence and monetary confidence are related but distinct. Cryptographic migration can help preserve who is entitled to spend recorded units. It cannot alone determine what those units buy, prevent discretionary dilution, or make recipients accept them. Aven therefore needs an explicit issuance policy, transparent allocation, sustainable settlement security, and a credible process for monetary-rule changes alongside its technical migration design.
+
+The current direction is an independently priced asset with no promised reserve backing, redemption peg, yield, or appreciation. The choice of an independent currency must still be justified against building the ownership mechanisms on an existing network or using them with an established asset. The research should evaluate migration guarantees, operator incentives, adoption costs, and concentration risks in each route.
+
+For an independent proof-of-stake network, native fees could allocate execution resources and stake could establish economic consequences for validator misconduct. Those operational roles are parts of the proposed monetary system, not its founding purpose. A supply schedule or token launch should follow a coherent currency and security model rather than serve as a substitute for one.
 
 ### 12.2 Supply-policy alternatives
 
@@ -485,7 +575,7 @@ That argument is incomplete until compared with paying for these functions on an
 | Continuing issuance | Ongoing nominal reward source. | Holder dilution and uncertain real security value. |
 | Treasury-funded bootstrap | Explicit early funding budget. | Finite runway and authority over treasury spending. |
 
-No numerical supply, allocation percentage, or reward schedule is adopted in this draft. The local M bound is not a tokenomics decision. A complete launch specification must disclose genesis allocation, vesting, governance influence, treasury control, issuance transitions, and conditions under which monetary rules may change.
+No numerical supply, allocation percentage, or reward schedule is adopted in this draft. Predictability must cover both the rule itself and who has authority to change it. A security migration must reconcile outstanding quantities and separately disclose any proposed issuance or allocation change; migrating a key is not holder consent to such a change. The local M bound is not a tokenomics decision. A complete launch specification must disclose genesis allocation, vesting, governance influence, treasury control, issuance transitions, and conditions under which monetary rules may change.
 
 ### 12.3 Security-budget model
 
@@ -502,13 +592,19 @@ Attack cost cannot simply be declared equal to market capitalization or total st
 
 ### 12.4 Payment usability and volatility
 
-A native-unit allowance limits units spent, not fiat purchasing power. A 100-AVEN policy can represent a very different economic exposure after a price change. Fiat-denominated restrictions would introduce price feeds, freshness requirements, manipulation risks, and conversion rules; these are not part of the current profile.
+A useful payment currency needs intelligible units, verifiable settlement, workable transaction costs, and reasons for counterparties to accept payment. These requirements apply to ordinary holders and merchants before any agent integration. The proposed wallet should distinguish balances and settlement guarantees from estimates of market value. None of the current code establishes purchasing-power stability or adoption.
 
-The initial product should make this distinction visible rather than displaying a fiat ceiling it cannot enforce. A future stable-value asset would retain separate issuer, custody, redemption, and external-chain risks. Accepting it does not automatically transfer its economic guarantees to AVEN.
+A native-unit allowance, if an owner enables one, limits units spent rather than fiat purchasing power. A 100-AVEN policy can represent a very different economic exposure after a price change. Fiat-denominated restrictions would introduce price feeds, freshness requirements, manipulation risks, and conversion rules; these are outside the current profile.
+
+Aven's monetary evaluation should consider direct payments, long-held balances, costs of required security updates, and operation during periods of low demand. Where holders must pay migration fees, their ability to migrate small balances requires explicit analysis. Security adaptation that economically strands holders would fail an important part of the currency's purpose even if the replacement signature verifies correctly.
+
+A future stable-value asset would retain separate issuer, custody, redemption, and external-chain risks. Accepting it does not automatically transfer its economic guarantees to AVEN. Whether Aven's monetary direction should change would require an explicit design decision rather than a silent claim of stability.
 
 ## 13. Recovery and emergency operations
 
 ### 13.1 Credential loss versus compromise
+
+Continuity of legitimate ownership depends on identifying what remains trustworthy during an incident. Recovery is relevant to the currency because loss of access and unauthorized seizure can both defeat that continuity, even when balances remain in the ledger. Aven must disclose the authority and limitations of each access-restoration route.
 
 Loss means the owner cannot sign; compromise means an attacker can sign. These require different responses. Adding a guardian route can help with loss while creating an alternate seizure route. A device replacement workflow that assumes the current key is available is rotation, not recovery after complete key loss.
 
@@ -524,6 +620,8 @@ Recovery credentials need independent security assumptions and migration procedu
 
 ### 13.3 Emergency algorithm failure
 
+The desired response preserves legitimate ownership and verifiable monetary state while reducing exposure. Replacing an algorithm, restoring settlement, and deciding which accounts may spend are different actions with different authority requirements. An emergency response must state which of these actions it actually performs and what rights or access may be affected.
+
 A response plan should identify affected credentials, relevant transaction domains, exposure of validator and client infrastructure, available replacement schemes, and whether honest owners still have an independent means of authorization. It should document what operators may suspend, who can propose a software change, and how the resulting state is verified.
 
 The experimental profile contains no administrator freeze or rescue key. Adding emergency powers would change the trust model and require a new specification. If an algorithm has already failed, a migration signed only by that algorithm cannot reliably distinguish owner and attacker. Dormant balances must not be silently reassigned under an asserted security emergency.
@@ -531,6 +629,8 @@ The experimental profile contains no administrator freeze or rescue key. Adding 
 ## 14. Governance and protocol upgrades
 
 ### 14.1 Separate technical and economic authority
+
+Security that can evolve is credible only when the power to change it is also bounded. Holders need to know who can propose, approve, and activate changes, and whether those powers can alter spending access, ownership, or supply. The same migration machinery that enables resilience could otherwise undermine the trust Aven is intended to earn.
 
 An account's ownership rules, a validator's consensus rules, and the community's software-adoption process are distinct. A governance vote should not be described as owner authorization. An algorithm registry update may alter which spending routes remain valid, so its effects on existing accounts must be analyzed explicitly.
 
@@ -548,13 +648,17 @@ Algorithm retirement creates a real conflict: continued acceptance may expose ol
 
 A sufficiently coordinated community can fork the software, and users may disagree about which history or rules to recognize. The paper cannot promise to remove that social choice. Its obligation is to make the specified powers and consequences inspectable rather than obscure them behind the word decentralized.
 
-## 15. Wallet, agent integration, and receipts
+## 15. Holder wallet, settlement, and optional agent integration
 
 ### 15.1 Proposed application views
 
-The Wallet view shows account identity, balance, and payment review. AI agents shows active policies, recipients, allowance periods, expenditure, expiry, and revocation status. Security shows current owner credentials, pending changes, and the consequences of rotation. Activity distinguishes committed payments from locally rejected attempts and pending requests.
+The primary holder journey is to establish control of an account, inspect balances and applicable rules, make direct payments, verify settlement, and replace credentials when necessary. The interface must make account-level rotation distinguishable from a completed network-wide security migration. A holder should be able to complete that journey without creating an agent policy.
 
-[Explore the companion app concept](../app-blueprint.html). It is an explanatory browser simulation, not a connected wallet. It does not generate signatures or communicate with the Go keeper. Its fixed budget window has no live timer. Interface appearance is not a normative protocol component.
+The proposed Wallet view presents account identity, balances, and direct payment review. Security presents current owner credentials, supported transition choices, required actions, and the effects of pending changes on access and permissions. Activity distinguishes committed payments and ownership changes from pending requests and locally rejected attempts. Where adopted monetary rules are exposed, the wallet should link them to the applicable network and version rather than imply an interface can guarantee purchasing power.
+
+AI agents is an optional permissions view showing recipients, allowance periods, expenditure, expiry, and revocation status. Its function is to extend the currency's payment utility under retained owner control. It does not replace ordinary ownership or define the reason to hold the asset.
+
+[Explore the companion app concept](../app-blueprint.html). It is an explanatory browser simulation, not a connected wallet. It focuses on delegated-payment and rotation scenarios, does not generate signatures or communicate with the Go keeper, and uses a fixed budget window without a live timer. It is not a complete design for the holder journey or monetary disclosures described here. Interface appearance is not a normative protocol component.
 
 ### 15.2 Signing and client responsibilities
 
@@ -579,6 +683,8 @@ Bridges, wrapped assets, and external price or identity services introduce addit
 ## 17. Implementation and reproducibility
 
 ### 17.1 Pinned research artifact
+
+The artifact tests mechanisms for the currency's ownership layer. It does not establish a monetary system merely because it records units called uaven. The relevant evidence is whether its operations enforce the documented authority and continuity properties; settlement, governance, and monetary claims require their own artifacts.
 
 The documented application behaviour is pinned to [prototype commit 8fdb903](https://github.com/Osalumense/aven-research/tree/8fdb903/prototype). Its module uses Cosmos SDK v0.50.14, store v1.1.1, CometBFT types v0.38.12, and CIRCL v1.6.1. CometBFT types in dependencies do not mean consensus is running. The application stores state in a memory-backed SDK multistore.
 
@@ -627,9 +733,10 @@ A publication-quality evaluation should fix the source revision, compiler, depen
 | Keeper workload | Execution cost, allocations, writes, rejection cost. | Can valid and adversarial requests be bounded? |
 | Policy-history growth | Rotation work versus policy count. | Is invalidation affordable under worst-case history? |
 | Encoding interoperability | Independent clients and byte-for-byte vectors. | Do all clients sign the same intended operation? |
-| Multi-validator network | Finality latency, useful throughput, propagation and vote traffic. | Does the integrated system meet a stated workload? |
+| Multi-validator network | Finality latency, ordinary-payment throughput, propagation, vote traffic, and continued verification during transitions. | Can holders settle and verify payments under the stated assumptions? |
 | Fault injection | Partitions, unavailable validators, clock limits, corrupt inputs, restarts. | Which guarantees hold and how does recovery proceed? |
-| Algorithm migration | Mixed clients, account updates, validators, proofs, stalled users. | Is the complete transition operationally credible? |
+| Algorithm migration | Mixed clients, owner-only account updates, validators, client proofs, dormant holders, policy invalidation, and supply reconciliation. | Does the complete transition preserve ownership and verifiable monetary state? |
+| Monetary and adoption analysis | Issuance authority, allocations, validator incentives, costs borne by holders, and acceptance use cases. | Is the currency proposition credible beyond the authorization prototype? |
 | Security review | Protocol findings, code findings, remediation evidence. | Are claimed boundaries independently supported? |
 
 No TPS, mobile-signing latency, recovery success rate, or attack-resistance measurement is supplied by this draft. The byte counts in Section 8 are exact representation arithmetic; capacity expressions in Section 11 are models. Keeping those categories distinct prevents a proposed benchmark from being presented as a result.
@@ -638,15 +745,19 @@ No TPS, mobile-signing latency, recovery success rate, or attack-resistance meas
 
 ### 18.1 Gates
 
-The first gate is a precise application specification with deterministic wire encoding, machine-readable positive and negative vectors, and independently reviewed state transitions. The second is a BaseApp application with persistence, query and receipt support, bounded resource accounting, and a connected local wallet. The third is a multi-validator test network with documented fault thresholds, clocks, key management, and restart procedures.
+The first gate is a currency-level requirements and threat specification: what ownership and monetary properties Aven promises, which parties can change them, and why an independent currency is justified against credible alternatives. This must identify the full set of cryptographic and institutional trust paths rather than only the owner-signature library.
 
-The fourth gate is a full migration exercise covering accounts, agents, validators, and client proofs. The fifth is independent security and economic review, including distribution and low-demand security funding. A mainnet proposal should follow these results and identify any remaining deviations; a calendar date is not a substitute for passing a gate.
+The second gate is a precise application specification with deterministic wire encoding, machine-readable positive and negative vectors, and independently reviewed state transitions for direct payments and credential replacement. Delegation is evaluated as an optional extension, including any residual authority after an owner change.
+
+The third gate is a BaseApp application with persistence, bounded resource accounting, verifiable queries and receipts, and a holder-facing test wallet, integrated with a multi-validator network. Documented fault thresholds, clocks, key management, and restart procedures must support ordinary settlement.
+
+The fourth gate is a complete security-transition exercise covering holders without agents, any enabled agent policies, validators, client proofs, supported software, dormant accounts, migration costs, and reconciliation of monetary state. The fifth is independent security, governance, and economic review, including allocation authority, voluntary acceptance, and security funding under low demand. A mainnet proposal should follow these results and identify remaining deviations; a calendar date is not a substitute for passing a gate.
 
 ### 18.2 Decision register
 
 | Decision | Current position | Evidence needed |
 | --- | --- | --- |
-| Independent chain versus existing platform | Cosmos-based research harness; no mainnet commitment. | Comparable implementation and operating-cost analysis. |
+| Currency proposition and independent chain | Cosmos-based ownership experiment; no mainnet commitment. | Evidence of useful monetary adoption and an advantage over credible existing-platform alternatives. |
 | Account registration | Genesis only. | Public identifier, fee, anti-spam, and collision specification. |
 | Wire format and transaction identifier | Experimental Go JSON. | Portable encoding, size bounds, and cross-client vectors. |
 | Replay architecture | One shared account sequence. | Analysis of owner intervention and multi-agent contention. |
@@ -654,16 +765,18 @@ The fourth gate is a full migration exercise covering accounts, agents, validato
 | Production signature suite | ML-DSA-65 experiment; legacy Ed25519 supported. | Device benchmarks, implementation review, alternate-scheme strategy. |
 | Validator cryptography | Not integrated. | Compatible consensus, evidence, and client-proof implementation. |
 | Recovery | No implemented route. | Explicit authority, cancellation, delay, and conflict analysis. |
-| Monetary rules | No adopted supply or reward schedule. | Public economics, allocations, vesting, and stress analysis. |
-| Governance and dormant balances | No implemented activation or confiscation power. | Clearly bounded authority and migration procedures. |
+| Monetary rules | No adopted supply or reward schedule. | Disclosed issuance and amendment authority, allocations, vesting, voluntary-acceptance case, and stress analysis. |
+| Governance and dormant balances | No implemented activation or confiscation power. | Clearly bounded transition authority, holder-impact rules, monetary-state reconciliation, and dormant-account treatment. |
 
 The presence of unresolved entries is not a claim that the design is launch-ready. Each entry identifies work that cannot be replaced by a longer narrative. The next revision should close decisions with artifacts, measurements, and independent review rather than silently turning proposals into asserted facts.
 
 ## 19. Conclusion
 
-Aven's implemented experiment separates account identity from signing credentials and confines agent payments through explicit state-machine rules. It provides concrete mechanisms for owner rotation, new-key proof, delegation budgets, revocation, and replay checks. Local tests support those limited claims, while the specification exposes boundary bursts, sequence contention, compromised-owner limits, and unbounded policy-history work.
+Aven began with a currency question: can digital money remain worthy of its holders' trust when advances in AI and computing change the assumptions protecting ownership? Its objective is a credible digital currency whose security can evolve while legitimate ownership, verifiable settlement, and disclosed monetary rules remain coherent.
 
-The wider currency proposal remains conditional on network integration, sound validator economics, safe cryptographic operations across all trust paths, and evidence that an independent chain adds value. Aven should advance by making those conditions testable. This paper is an invitation to challenge a specified design, not a claim that a complete new monetary system has already been secured.
+The current prototype addresses only part of that objective. It demonstrates owner-authorized credential replacement, direct payments, replay checks, and optional bounded delegation in a local state machine. These mechanisms provide useful evidence about account-level authority. They do not establish network-wide post-quantum security, purchasing power, adoption, or trustworthy governance. Agent payments are a possible use of the currency rather than its founding purpose.
+
+The next work must connect local authorization to complete security transitions, independently verifiable settlement, constrained upgrade powers, and a defensible monetary model. Aven should be judged by whether holders can continue to own, verify, and use their money under those changes, including when they never delegate to an agent. The proposal remains conditional on that evidence; the name of a new asset or the length of its specification cannot supply it.
 
 ## References and revision history
 
@@ -685,4 +798,4 @@ The wider currency proposal remains conditional on network integration, sound va
 
 [Companion app concept](../app-blueprint.html). Explanatory simulation only.
 
-[Archived version 0.2](archive/whitepaper-v0.2.md). Version 0.1 introduced the concept. Version 0.2 added architecture and application flows. Version 0.3 replaces the short concept treatment with explicit application-state rules, worked traces, local security arguments, resource and economic models, integration assumptions, and an evaluation programme. No cited organization endorses Aven, and this revision does not announce a network or token launch.
+[Archived version 0.2](archive/whitepaper-v0.2.md). Version 0.1 introduced the concept. Version 0.2 added architecture and application flows. Version 0.3 replaces the short concept treatment with explicit application-state rules, worked traces, local security arguments, resource and economic models, integration assumptions, and an evaluation programme. Version 0.4 aligns the full paper with the founding currency objective. It revises the problem statement, contribution, success criteria, trust model, examples, migration lifecycle, monetary discussion, holder experience, evaluation, development gates, and conclusion. It retains the technical prototype rules and treats agent payments as an optional capability. No cited organization endorses Aven, and publication of this research draft does not announce a network or token launch.
