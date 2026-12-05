@@ -1,0 +1,25 @@
+# Aven research
+
+Digital cash with evolving security and controlled agent payments.
+
+Preliminary research proposal: no live network, token offering, or audited implementation. Name and ticker are provisional.
+
+- [Website](https://osalumense.github.io/aven-research/)
+- [White paper](docs/whitepaper.md)
+- [Why Aven / launch copy](docs/announcement.md)
+
+## Local preview
+
+Run `python3 -m http.server 8000` and open http://localhost:8000. No dependencies or build step.
+
+## Contributing
+
+Open an issue with the assumption being challenged, relevant prior work, and a suggested experiment. Useful areas: post-quantum authorization, account migration, delegation, consensus costs, and economic feasibility.
+
+## Publication
+
+GitHub Actions deploys the static site to GitHub Pages on pushes to main. White paper content is available as Markdown and accessible HTML. Keep both versions consistent.
+
+## Reuse
+
+No open-source license has been selected yet. Public visibility alone does not grant a general reuse license.
