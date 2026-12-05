@@ -23,9 +23,11 @@ jobs:
         run: |
           mkdir -p _site/docs
           python3 scripts/render-whitepaper.py
+          python3 -m unittest discover -s scripts -p 'test_*.py'
           cp index.html whitepaper.html app-blueprint.html styles.css favicon.svg .nojekyll _site/
           cp -R assets _site/
           cp docs/whitepaper.md _site/docs/
+          cp -R docs/archive _site/docs/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
