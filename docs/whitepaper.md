@@ -8,11 +8,13 @@ Technical research white paper · Version 0.3 · 5 December 2026
 
 ## Abstract
 
-A payment account may need to remain usable longer than the signature algorithm that initially protects it. At the same time, an automated assistant needs enough authority to pay for services without acquiring unrestricted control of its owner's funds. These requirements interact: a credential update that preserves old delegated authority may leave an obsolete access path open, while an unrestricted recovery mechanism may replace key loss with a new avenue for account seizure.
+Digital currencies depend on confidence that ownership cannot be forged and monetary rules cannot be arbitrarily changed. Advances in AI-assisted cryptanalysis and quantum computing create distinct challenges for the cryptographic mechanisms supporting that confidence. A currency intended to endure must address how its security can evolve without undermining its holders' rights.
 
-Aven investigates an account-based payment state machine that separates stable account identity from replaceable ownership credentials and explicitly constrained agent permissions. The implemented experimental profile supports signed transfers, time-window budgets, recipient restrictions, fee sub-limits, revocation, and credential rotation with proof of the replacement key. Rotation increments an authorization version and revokes existing delegations. A Cosmos SDK keeper executes each operation in an isolated cache and writes accepted changes to SDK/IAVL state.
+We propose Aven, an experimental digital currency designed to preserve trustworthy ownership under changing technological conditions. Aven investigates persistent accounts with replaceable cryptographic credentials, explicit migration procedures, and governance constraints on changes affecting access to funds. Its objective is to explore a credible alternative to existing cryptocurrency designs by making security adaptation a foundational property.
 
-This paper specifies that profile, derives local invariants, examines spending exposure and revocation races, and describes a proposed Cosmos SDK and CometBFT network architecture. It also identifies the missing consensus, resource-pricing, recovery, economic, and operational decisions required before deployment. Post-quantum application signatures are evaluated as one component of the design, not as evidence that an entire network is quantum resistant. The central claim is a testable integration of authorization mechanisms; neither a new cryptographic primitive nor a new consensus algorithm is claimed.
+A local Cosmos SDK prototype demonstrates signed transfers, credential rotation, and restricted delegation, including payments by automated agents. These mechanisms provide initial implementation evidence; they do not establish the security or economic viability of a complete currency.
+
+This paper specifies the experimental authorization protocol, examines its assumptions and failure cases, and identifies the consensus, monetary, governance, and operational work required. Aven does not claim permanent cryptographic immunity or guaranteed adoption. It asks whether digital money can adapt its protection while preserving the continuity and legitimacy of ownership.
 
 ## 1. Problem, scope, and contribution
 
