@@ -25,3 +25,7 @@ GitHub Actions deploys the static site to GitHub Pages on pushes to main. White 
 ## Reuse
 
 No open-source license has been selected yet. Public visibility alone does not grant a general reuse license.
+
+## Cosmos SDK prototype
+
+The [local prototype](prototype/README.md) implements signed transfers, agent spending policies, revocation, and Ed25519-to-ML-DSA-65 owner rotation on Cosmos SDK/IAVL storage. Run `go run ./cmd/aven-demo` inside `prototype/`. It is an in-process application harness, not a validator network or deployed currency.

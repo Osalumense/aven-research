@@ -1,0 +1,22 @@
+name: Test Cosmos SDK prototype
+on:
+  push:
+    paths: ['prototype/**', '.github/workflows/prototype.yml']
+  pull_request:
+    paths: ['prototype/**', '.github/workflows/prototype.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: prototype
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: prototype/go.mod
+          cache-dependency-path: prototype/go.sum
+      - run: go test -race ./...
+      - run: go run ./cmd/aven-demo
