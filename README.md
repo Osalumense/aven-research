@@ -5,7 +5,8 @@ Digital cash with evolving security and controlled agent payments.
 Preliminary research proposal: no live network, token offering, or audited implementation. Name and ticker are provisional.
 
 - [Website](https://osalumense.github.io/aven-research/)
-- [White paper](docs/whitepaper.md)
+- [Technical white paper v0.3](docs/whitepaper.md)
+- [Archived concept paper v0.2](docs/archive/whitepaper-v0.2.md)
 - [Interactive app concept](https://osalumense.github.io/aven-research/app-blueprint.html)
 - [Why Aven / launch copy](docs/announcement.md)
 
@@ -19,7 +20,7 @@ Open an issue with the assumption being challenged, relevant prior work, and a s
 
 ## Publication
 
-GitHub Actions deploys the static site to GitHub Pages on pushes to main. White paper content is available as Markdown and accessible HTML. Edit `docs/whitepaper.md` and run `python3 scripts/render-whitepaper.py` to regenerate the HTML edition. Deployment also runs the renderer. The architecture figure and companion app concept are included in publication.
+GitHub Actions deploys the static site to GitHub Pages on pushes to main. White paper content is available as Markdown and accessible HTML. Edit `docs/whitepaper.md` and run `python3 scripts/render-whitepaper.py` to regenerate the HTML edition. Run `python3 -m unittest discover -s scripts -p 'test_*.py'` to check document rendering and navigation. Deployment runs both the renderer and these checks. The architecture figure and companion app concept are included in publication.
 
 ## Reuse
 
