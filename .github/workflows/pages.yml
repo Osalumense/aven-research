@@ -22,7 +22,9 @@ jobs:
       - name: Stage public site
         run: |
           mkdir -p _site/docs
-          cp index.html whitepaper.html styles.css favicon.svg .nojekyll _site/
+          python3 scripts/render-whitepaper.py
+          cp index.html whitepaper.html app-blueprint.html styles.css favicon.svg .nojekyll _site/
+          cp -R assets _site/
           cp docs/whitepaper.md _site/docs/
       - uses: actions/upload-pages-artifact@v3
         with:
